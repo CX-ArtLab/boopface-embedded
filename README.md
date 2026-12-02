@@ -1,5 +1,8 @@
 # BoopFace Embedded 0.2.1
 
+> **This is the Arduino Library Manager copy of BoopFace Embedded.**
+> The project lives at **[github.com/CX-ArtLab/boopface](https://github.com/CX-ArtLab/boopface)**: full guide, [online simulator](https://boopface.com/hardware/), issues, and the place to leave a star.
+
 Experimental C++11 robot eyes. Import this ZIP with Arduino IDE's
 Sketch → Include Library → Add .ZIP Library. Examples appear under
 File → Examples → BoopFace Embedded. SerialEyes needs no screen;
@@ -18,5 +21,5 @@ Use #include <BoopFace.h> and boopface::Eyes. The caller supplies the
 framebuffer, clock and display driver. No Arduino dependency in the core.
 
 PlatformIO: add cxlab/BoopFace@^0.2.1 to lib_deps in platformio.ini.
-Arduino Library Manager indexing is pending; install from ZIP or source
-until it is available. License: MIT (see LICENSE).
+Arduino Library Manager: search for BoopFace Embedded.
+License: MIT (see LICENSE).
