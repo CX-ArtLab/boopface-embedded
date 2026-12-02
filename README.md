@@ -23,8 +23,8 @@
 ## Install
 
 - **Arduino IDE**: open the Library Manager and search for **BoopFace Embedded**.
-- **PlatformIO**: add `cxlab/BoopFace@^0.2.1` to `lib_deps` in `platformio.ini`.
-- **ZIP**: download it from the [release page](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1) and use *Sketch → Include Library → Add .ZIP Library*.
+- **PlatformIO**: add `cxlab/BoopFace@^0.2.2` to `lib_deps` in `platformio.ini`.
+- **ZIP**: download it from the [release page](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2) and use *Sketch → Include Library → Add .ZIP Library*.
 
 ## Try it in a minute
 
@@ -56,7 +56,7 @@ void loop() {
 void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
 ```
 
-The eyes blink on their own, and `eyes.lookAt(x, y)` turns them toward anything your sensors find. Your code only says what happened; the face does the rest. The core has no Arduino dependency: you supply the clock, the pixel buffer and the display driver.
+The eyes blink and look around on their own. `eyes.lookAt(x, y)` turns them toward anything your sensors find, and `eyes.lookAt(0, 0)` lets them look around again. Your code only says what happened; the face does the rest. The core has no Arduino dependency: you supply the clock, the pixel buffer and the display driver.
 
 ## Expressions
 
@@ -74,4 +74,4 @@ Experimental. All 28 board and screen configurations build in CI, but not every 
 
 Full guide, wiring and the firmware project for simulator settings: [Embedded docs](https://github.com/CX-ArtLab/boopface/tree/main/embedded).
 
-Version 0.2.1. License: MIT (see LICENSE).
+Version 0.2.2. License: MIT (see LICENSE).
