@@ -1,25 +1,70 @@
-# BoopFace Embedded 0.2.1
+# BoopFace Embedded
 
-> **This is the Arduino Library Manager copy of BoopFace Embedded.**
-> The project lives at **[github.com/CX-ArtLab/boopface](https://github.com/CX-ArtLab/boopface)**: full guide, [online simulator](https://boopface.com/hardware/), issues, and the place to leave a star.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/CX-ArtLab/boopface/main/assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded: the same eye expressions on ESP32, STM32 and Raspberry Pi Pico board screens">
+</p>
 
-Experimental C++11 robot eyes. Import this ZIP with Arduino IDE's
-Sketch → Include Library → Add .ZIP Library. Examples appear under
-File → Examples → BoopFace Embedded. SerialEyes needs no screen;
-OledSSD1306 needs the Adafruit SSD1306 library and a 128×64 I²C OLED.
+**Expressive robot eyes for small screens.** 33 expressions with smooth transitions, on ESP32, ESP32-S3, STM32 and Raspberry Pi Pico. Round and square TFT, bar screens, AMOLED and monochrome OLED. MIT licensed.
 
-All board configurations compile in CI; physical verification is pending.
+**See it before you wire anything: [online simulator](https://boopface.com/hardware/).** It runs this exact engine in your browser on 32 screens, no board needed.
 
-This repository holds the library and its .ino examples only. The firmware project that uses settings exported from the
-simulator (embedded/examples/arduino/main.cpp, platformio.ini) is in the full repository, see the guide below.
+> This repository is the Arduino Library Manager copy of BoopFace Embedded, version 0.2.1.
+> The project lives at **[github.com/CX-ArtLab/boopface](https://github.com/CX-ArtLab/boopface)**: the full guide, issues, and the place to leave a star.
 
-- Guide and firmware examples: https://github.com/CX-ArtLab/boopface/tree/main/embedded
-- Simulator: https://boopface.com/hardware/
-- Issues: https://github.com/CX-ArtLab/boopface/issues
+<img src="https://raw.githubusercontent.com/CX-ArtLab/boopface/main/assets/readme/boopface-embedded-simulator.jpg" alt="BoopFace Embedded Studio: eyes on a board screen, expression buttons and the screen list" width="100%">
 
-Use #include <BoopFace.h> and boopface::Eyes. The caller supplies the
-framebuffer, clock and display driver. No Arduino dependency in the core.
+## Install
 
-PlatformIO: add cxlab/BoopFace@^0.2.1 to lib_deps in platformio.ini.
-Arduino Library Manager: search for BoopFace Embedded.
+- **Arduino IDE**: open the Library Manager and search for **BoopFace Embedded**.
+- **PlatformIO**: add `cxlab/BoopFace@^0.2.1` to `lib_deps` in `platformio.ini`.
+- **ZIP**: download it from the [release page](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1) and use *Sketch → Include Library → Add .ZIP Library*.
+
+## Try it in a minute
+
+Open *File → Examples → BoopFace Embedded*:
+
+- **SerialEyes** needs no screen. It draws the eyes as text in the Serial Monitor.
+- **OledSSD1306** runs on a 0.96″ 128×64 I²C OLED (install *Adafruit SSD1306* first).
+
+In both, open the Serial Monitor at 115200 baud ("Newline" endings) and type an expression name, such as `success`, `love` or `dizzy`. On the OLED example, `demo` cycles through them.
+
+## Use it in your sketch
+
+```cpp
+#include <BoopFace.h>
+
+boopface::Eyes eyes;
+uint8_t pixels[4800];          // 240 x 160, 1-bit pixels
+boopface::EyesConfig config;
+
+void setup() { eyes.begin(config, pixels, sizeof pixels, millis()); }
+
+void loop() {
+  if (eyes.update(millis())) {
+    // send pixels to your screen
+  }
+}
+
+// Let your own events drive the face:
+void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
+```
+
+The eyes blink on their own, and `eyes.lookAt(x, y)` turns them toward anything your sensors find. Your code only says what happened; the face does the rest. The core has no Arduino dependency: you supply the clock, the pixel buffer and the display driver.
+
+## Expressions
+
+| Kind | Names |
+|---|---|
+| Everyday | `idle` `bored` `sleep` `wake` `observe` `think` `ponder` |
+| Feedback | `affirm` `success` `failure` `wary` `inspect` `refuse` `shake` `angry` `surprise` |
+| Waiting | `waiting-spin` `waiting-wrap` `waiting-wave` `waiting-bloom` `waiting-cross` `shape-wait` `input` |
+| Voice | `listening` `speaking` |
+| Personality | `love` `wink` `smug` `smug-bounce` `bounce` `bow` `dizzy` `random` |
+
+## Status
+
+Experimental. All 28 board and screen configurations build in CI, but not every one has been checked on real hardware. If you run it on your board, a [hardware report](https://github.com/CX-ArtLab/boopface/issues/new?template=hardware_report.yml) helps a lot, even a one-line "works".
+
+Full guide, wiring and the firmware project for simulator settings: [Embedded docs](https://github.com/CX-ArtLab/boopface/tree/main/embedded).
+
 License: MIT (see LICENSE).
